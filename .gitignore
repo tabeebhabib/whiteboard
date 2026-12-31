@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+/Whiteboard.app/
+/build/
+/dist/
+*.spec
