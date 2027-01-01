@@ -24,6 +24,11 @@ jobs:
           bash mac/build.sh --packed
       - run: python3 tests/smoke.py Whiteboard.app/Contents/Resources/server/whiteboard-server --no-browser
       - run: ditto -c -k --keepParent Whiteboard.app "${{ matrix.name }}.zip"
+      # Unpack the download and open the app itself, as people will.
+      - run: |
+          ditto -x -k "${{ matrix.name }}.zip" "$RUNNER_TEMP/unpacked"
+          codesign --verify --deep "$RUNNER_TEMP/unpacked/Whiteboard.app"
+          python3 tests/smoke.py "$RUNNER_TEMP/unpacked/Whiteboard.app/Contents/MacOS/Whiteboard"
       - uses: actions/upload-artifact@v4
         with: {name: '${{ matrix.name }}', path: '${{ matrix.name }}.zip', if-no-files-found: error}
   windows:
